@@ -1,0 +1,1 @@
+"""AethEdit application package."""

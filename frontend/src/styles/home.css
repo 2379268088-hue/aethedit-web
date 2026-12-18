@@ -1,0 +1,434 @@
+@layer components {
+  body.home,
+  body:has(.home-stage),
+  .home-stage {
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: pinch-zoom;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .home-stage {
+    position: relative;
+  }
+
+  .aeth-window {
+    position: absolute;
+    left: var(--x);
+    top: calc(var(--cy) - var(--wh) / 2);
+    width: var(--col);
+    height: var(--wh);
+    isolation: isolate;
+  }
+
+  .aeth-glass,
+  .aeth-glint,
+  .aeth-slot,
+  .aeth-glass::before,
+  .aeth-glass::after {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+  }
+
+  .aeth-glass {
+    pointer-events: none;
+    overflow: hidden;
+    background: linear-gradient(
+      140deg,
+      #fff6,
+      #d4edf329 45%,
+      #e5f7ff57
+    );
+    -webkit-backdrop-filter: blur(6px) saturate(118%);
+    backdrop-filter: blur(6px) saturate(118%);
+    box-shadow:
+      0 17px 40px -14px #29465838,
+      0 5px 14px -4px #27425730,
+      0 1px 3px #13344733;
+  }
+
+  #light {
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0.68;
+    filter: blur(1.1px) saturate(118%);
+  }
+
+  .aeth-glass::before,
+  .aeth-glass::after {
+    content: "";
+    z-index: 1;
+  }
+
+  .aeth-glass::before {
+    background:
+      linear-gradient(
+        145deg,
+        #fff9,
+        #ffffff20 27%,
+        #f4faff15 58%,
+        #dff1fa48 92%
+      ),
+      radial-gradient(
+        80% 41% at var(--lx, 12%) var(--ly, 12%),
+        #fff4,
+        transparent 74%
+      );
+    box-shadow:
+      inset 0 0 1px 1px #ffffffb3,
+      inset 1px 2px 3px #fff9,
+      inset -2px -3px 6px #f8fdffa6,
+      inset 0 0 13px 3px #7296ad52,
+      inset 0 0 22px 3px #fff9;
+  }
+
+  .aeth-glass::after {
+    padding: 2.6px;
+    background:
+      radial-gradient(
+        60% 42% at var(--lx, 8%) var(--ly, 14%),
+        white,
+        transparent
+      ),
+      linear-gradient(
+        137deg,
+        #fffe 5%,
+        #fff3 29%,
+        #fff7 38%,
+        #fff0 45% 57%,
+        #fff9 66%,
+        #fff3 79%,
+        white 97%
+      );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  .aeth-glint {
+    background:
+      linear-gradient(115deg, #fff4, #fff2 24%, transparent 43%),
+      radial-gradient(42% 80% at 100% 66%, #f1faff44, transparent);
+  }
+
+  #pencil {
+    position: absolute;
+    pointer-events: none;
+    left: -18px;
+    top: -18px;
+    width: calc(100% + 36px);
+    height: calc(100% + 36px);
+    max-width: none;
+    z-index: -1;
+  }
+
+  .aeth-slot {
+    overflow: hidden;
+    perspective: 1300px;
+    mask-image: linear-gradient(
+      transparent 1.5%,
+      #0009 9%,
+      #000 23% 77%,
+      #0009 91%,
+      transparent 98.5%
+    );
+  }
+
+  .aeth-page {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    left: 9%;
+    top: 50%;
+    width: 82%;
+    height: 35%;
+    margin: 0;
+    will-change: transform, filter;
+    isolation: isolate;
+    transform-origin: center;
+    transform: translateY(-50%);
+    visibility: hidden;
+    color: #fffdf6;
+  }
+
+  .aeth-page:focus-visible {
+    outline-offset: 6px;
+    border-radius: 12px;
+  }
+
+  .aeth-artwork,
+  .aeth-page::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    pointer-events: none;
+    border-radius: calc(var(--col) * 0.03);
+  }
+
+  .aeth-artwork {
+    filter: drop-shadow(0 6px 7px #1d3e5136);
+  }
+
+  .aeth-page::after {
+    content: "";
+    z-index: -1;
+    background:
+      linear-gradient(90deg, #0718276b, transparent 92%),
+      linear-gradient(0deg, #04172566, transparent 64%);
+    inset: 0 1%;
+    width: auto;
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 4% 96%,
+      transparent
+    );
+  }
+
+  .aeth-lettering {
+    position: absolute;
+    left: 8%;
+    bottom: 15%;
+    line-height: 1.2;
+    text-shadow: 0 1px 9px #06152387;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .aeth-lettering strong {
+    display: block;
+    font: 500
+      min(calc(var(--col) * 0.101), calc(var(--wh) * 0.085)) / 1.22
+      var(--serif);
+    letter-spacing: 0.04em;
+  }
+
+  .aeth-lettering strong em {
+    font: italic 1.03em/1.12 var(--latin);
+    letter-spacing: -0.025em;
+  }
+
+  .aeth-index {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    margin:
+      0 0 min(calc(var(--col) * 0.024), calc(var(--wh) * 0.017))
+      0.15em;
+    font: 500 clamp(9px, calc(var(--col) * 0.024), 15px) / 1.15
+      var(--mono);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .aeth-index i {
+    display: flex;
+    gap: 1em;
+    align-items: center;
+    font-style: normal;
+    color: #ffdfb4;
+  }
+
+  .aeth-index i::after {
+    content: "";
+    height: 1px;
+    width: 1.85em;
+    background: #fff5dcba;
+  }
+
+  .aeth-enter {
+    position: absolute;
+    right: 8%;
+    bottom: 18%;
+    display: grid;
+    place-items: center;
+    transform: rotate(-42deg);
+    transition: translate 0.35s ease;
+  }
+
+  .aeth-enter svg {
+    width: clamp(21px, calc(var(--col) * 0.07), 43px);
+    height: auto;
+  }
+
+  .aeth-page:hover .aeth-enter,
+  .aeth-page:focus-visible .aeth-enter {
+    translate: 3px -3px;
+  }
+
+  .aeth-page[data-id="reminder"] strong {
+    font-size: min(calc(var(--col) * 0.085), calc(var(--wh) * 0.071));
+  }
+
+  .aeth-footer {
+    position: absolute;
+    top: calc(var(--cy) + var(--wh) / 2 + min(6.6dvh, 5vw));
+    transform: translateY(-50%);
+    width: var(--col);
+    left: var(--x);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .aeth-meter,
+  .aeth-manual,
+  .aeth-next,
+  .aeth-prev,
+  .aeth-ticks {
+    display: flex;
+    align-items: center;
+  }
+
+  .aeth-meter {
+    gap: clamp(8px, calc(var(--col) * 0.032), 16px);
+    font: 500 clamp(11px, calc(var(--col) * 0.027), 16px) / 1
+      var(--mono);
+    letter-spacing: 0.05em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .aeth-ticks {
+    height: 22px;
+    justify-content: space-between;
+    width: calc(var(--col) * 0.25);
+  }
+
+  .aeth-ticks i {
+    height: 16px;
+    width: 1px;
+    background: var(--ink);
+    transform: scaleY(0.34);
+    opacity: 0.57;
+  }
+
+  .aeth-prev,
+  .aeth-next {
+    justify-content: center;
+    min-width: 42px;
+    font-size: clamp(13px, calc(var(--col) * 0.031), 18px);
+    letter-spacing: 0.1em;
+    gap: 10px;
+  }
+
+  .aeth-prev {
+    opacity: 0.87;
+  }
+
+  .aeth-next svg,
+  .aeth-prev svg {
+    width: 17px;
+    transition: translate 0.2s ease;
+    transform: rotate(90deg);
+  }
+
+  .aeth-prev svg {
+    transform: rotate(-90deg);
+  }
+
+  .aeth-next:hover svg {
+    translate: 0 3px;
+  }
+
+  .aeth-prev:hover svg {
+    translate: 0 -3px;
+  }
+
+  .touch-label,
+  .aeth-touch-label {
+    display: none;
+  }
+
+  @media (max-width: 700px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
+    .aeth-footer {
+      top: auto;
+      bottom: max(env(safe-area-inset-bottom), 1.5dvh);
+      transform: none;
+    }
+
+    .aeth-page {
+      height: 36%;
+      left: 8%;
+      width: 84%;
+    }
+
+    .touch-label,
+    .aeth-touch-label {
+      display: inline;
+    }
+
+    .wheel-label,
+    .aeth-wheel-label {
+      display: none;
+    }
+
+    .aeth-lettering strong {
+      font-size: min(calc(var(--col) * 0.101), calc(var(--wh) * 0.094));
+    }
+
+    .aeth-page[data-id="reminder"] strong {
+      font-size: min(calc(var(--col) * 0.084), calc(var(--wh) * 0.084));
+    }
+  }
+
+  @media (max-height: 530px) and (orientation: landscape) {
+    .aeth-footer {
+      top: 92.5dvh;
+    }
+
+    .aeth-page {
+      width: 74%;
+      left: 13%;
+    }
+
+    .aeth-index {
+      font-size: 8px;
+    }
+  }
+
+  @media (max-width: 359px), (max-height: 350px) {
+    .aeth-meter {
+      gap: 7px;
+    }
+
+    .aeth-ticks {
+      width: 54px;
+    }
+
+    .aeth-next {
+      gap: 5px;
+    }
+
+    .aeth-prev {
+      min-width: 36px;
+    }
+  }
+
+  @media (max-width: 760px) and (orientation: landscape) {
+    .aeth-index {
+      letter-spacing: 0.05em;
+      gap: 0.7em;
+      font-size: 8px;
+    }
+
+    .aeth-index i {
+      gap: 0.7em;
+    }
+
+    .aeth-index i::after {
+      width: 1.25em;
+    }
+  }
+}

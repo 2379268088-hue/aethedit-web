@@ -1,0 +1,23 @@
+services:
+  aethedit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aethedit
+    restart: unless-stopped
+    ports:
+      - "20301:8000"
+    volumes:
+      - ./data:/data
+    environment:
+      AETH_DATA_DIR: /data
+      AETH_STATIC_DIR: /app/static
+      AETH_ADMIN_PASSWORD: ${AETH_ADMIN_PASSWORD:-}
+      AETH_ADMIN_PASSWORD_HASH: ${AETH_ADMIN_PASSWORD_HASH:-}
+      AETH_SESSION_SECRET: ${AETH_SESSION_SECRET:-}
+      AETH_CORS_ORIGINS: ${AETH_CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+      AETH_MAX_IMAGE_MB: ${AETH_MAX_IMAGE_MB:-20}
+      AETH_MAX_TEXT_MB: ${AETH_MAX_TEXT_MB:-2}
+      AETH_COOKIE_SECURE: ${AETH_COOKIE_SECURE:-auto}
+      AETH_CODE_AGENT_ENDPOINT: ${AETH_CODE_AGENT_ENDPOINT:-}
+      AETH_CODE_AGENT_TOKEN: ${AETH_CODE_AGENT_TOKEN:-}

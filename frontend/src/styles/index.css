@@ -1,0 +1,377 @@
+@import "tailwindcss";
+@import "./home.css";
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-mid: var(--mid);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-paper: var(--paper-bg);
+  --color-paper-bg: var(--paper-bg);
+  --color-paper-elevated: var(--paper-elevated);
+  --color-hairline: var(--hairline);
+  --color-code-bg: var(--code-bg);
+
+  --font-sans: var(--sans);
+  --font-serif: var(--serif);
+  --font-mono: var(--mono);
+  --font-latin: var(--latin);
+
+  --radius-glass: var(--radius);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  :root {
+    --ink: #182e3b;
+    --mid: #354f5d;
+    --muted: #566f7d;
+    --accent: #994c25;
+    --paper-bg: #f6f8fa;
+    --paper-elevated: #fcfdfe;
+    --hairline: rgba(24, 46, 59, 0.13);
+    --code-bg: #132835;
+
+    --sans:
+      -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei",
+      sans-serif;
+    --serif:
+      "Source Han Serif SC", "Songti SC", "STSong", "Noto Serif CJK SC",
+      serif;
+    --mono: "SF Mono", Menlo, Consolas, monospace;
+    --latin: Baskerville, Georgia, "Times New Roman", serif;
+
+    --x: 6.6vw;
+    --col: min(33vw, 62dvh);
+    --wh: min(73dvh, calc(var(--col) * 1.48));
+    --cy: 50dvh;
+    --radius: calc(var(--col) * 0.092);
+
+    color: var(--ink);
+    font: 16px/1.6 var(--sans);
+    font-synthesis: none;
+    background: #b7cdda;
+  }
+
+  html,
+  body,
+  h1,
+  h2,
+  p,
+  figure {
+    margin: 0;
+  }
+
+  body {
+    isolation: isolate;
+    min-height: 100dvh;
+  }
+
+  a,
+  button {
+    color: inherit;
+    text-decoration: none;
+    border: 0;
+    background: none;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid #325767;
+    outline-offset: 4px;
+  }
+
+  button,
+  nav,
+  footer,
+  .aeth-brand {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  button {
+    min-height: 44px;
+  }
+
+  ::selection {
+    color: #142831;
+    background: #ffebbc;
+  }
+
+  @media (max-aspect-ratio: 3/2) {
+    :root {
+      --x: 5.7vw;
+      --col: 36vw;
+    }
+  }
+
+  @media (max-aspect-ratio: 6/5) {
+    :root {
+      --x: 5.8vw;
+      --col: 41vw;
+    }
+  }
+
+  @media (max-width: 700px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
+    :root {
+      --x: 7.4vw;
+      --col: 85.2vw;
+      --wh: min(46dvh, 107vw);
+      --cy: calc(11dvh + var(--wh) / 2);
+    }
+  }
+
+  @media (max-height: 530px) and (orientation: landscape) {
+    :root {
+      --x: 6vw;
+      --col: min(43vw, 82dvh);
+      --wh: 68dvh;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+
+  [data-motion="off"] *,
+  [data-motion="off"] *::before,
+  [data-motion="off"] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@keyframes openPage {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@layer components {
+  .sr {
+    position: absolute;
+    clip-path: inset(50%);
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .aeth-back,
+  .aeth-fog {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .aeth-back {
+    background: #a7bdcf url("/assets/winter-lake.webp") 74% 73% / cover;
+    overflow: hidden;
+    z-index: -2;
+  }
+
+  #lake {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    /* Portrait framing intentionally exceeds Preflight's image width cap. */
+    max-width: none;
+    object-fit: cover;
+    object-position: 74% 73%;
+  }
+
+  .aeth-fog {
+    background:
+      linear-gradient(
+        90deg,
+        #edf3f579 1%,
+        #eff4f75c 24%,
+        #e9f0f42b 38%,
+        #e9f0f400 57%
+      ),
+      radial-gradient(
+        ellipse 55% 21% at 11% 102%,
+        #e1eff7cb,
+        transparent
+      );
+  }
+
+  .aeth-header {
+    position: absolute;
+    z-index: 8;
+    top: calc(var(--cy) - var(--wh) / 2 - min(6.7dvh, 5vw));
+    transform: translateY(-50%);
+    height: 46px;
+    left: var(--x);
+    width: var(--col);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .aeth-brand,
+  .aeth-nav,
+  .aeth-nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .aeth-brand {
+    gap: clamp(7px, 0.85vw, 16px);
+    color: #18282f;
+    letter-spacing: -0.046em;
+    font: bold clamp(20px, calc(var(--col) * 0.058), 35px) / 1 Arial,
+      sans-serif;
+  }
+
+  .aeth-brand img {
+    width: clamp(25px, calc(var(--col) * 0.076), 46px);
+    height: auto;
+  }
+
+  .aeth-nav {
+    gap: clamp(14px, calc(var(--col) * 0.065), 46px);
+  }
+
+  .aeth-nav a {
+    position: relative;
+    justify-content: center;
+    font-size: clamp(14px, calc(var(--col) * 0.036), 21px);
+    letter-spacing: 0.095em;
+    padding-left: 0.095em;
+    font-weight: 400;
+  }
+
+  .aeth-nav a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transition: transform 0.24s ease;
+  }
+
+  .aeth-nav a:hover::after,
+  .aeth-nav a[aria-current]::after {
+    transform: scaleX(1);
+  }
+
+  .paper {
+    animation: openPage 0.34s ease-out both;
+  }
+
+  @media (min-aspect-ratio: 21/10) {
+    #lake {
+      object-position: 74% 65%;
+    }
+  }
+
+  @media (max-aspect-ratio: 3/2) {
+    #lake {
+      object-position: 62% 73%;
+    }
+  }
+
+  @media (max-aspect-ratio: 6/5) {
+    #lake {
+      object-position: 76% 73%;
+    }
+  }
+
+  @media (max-width: 700px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
+    .aeth-header {
+      top: max(
+        calc(5.1dvh + 1px),
+        calc(env(safe-area-inset-top) + 23px)
+      );
+    }
+
+    .aeth-back {
+      background: linear-gradient(125deg, #d4e1e8, #a3bed1);
+    }
+
+    #lake {
+      inset: auto auto 0 50%;
+      height: auto;
+      width: min(258%, 126dvh);
+      transform: translateX(-70.2%);
+      mask-image: linear-gradient(transparent, black 22%);
+    }
+
+    .aeth-fog {
+      background: linear-gradient(
+        #f0f1ee3d,
+        #f0f1ee15 41%,
+        transparent 60%,
+        #d5e4eb00 84%,
+        #e6f0f8df 100%
+      );
+    }
+  }
+
+  @media (max-aspect-ratio: 4/5) and (min-aspect-ratio: 3/5) {
+    #lake {
+      width: 115dvh;
+    }
+  }
+
+  @media (max-height: 530px) and (orientation: landscape) {
+    .aeth-header {
+      top: 7.5dvh;
+    }
+
+    .aeth-nav {
+      gap: 12px;
+    }
+
+    .aeth-nav a {
+      font-size: 13px;
+    }
+
+    .aeth-brand {
+      font-size: 18px;
+      gap: 6px;
+    }
+
+    .aeth-brand img {
+      width: 22px;
+    }
+  }
+
+  @media (max-width: 359px) {
+    .aeth-nav {
+      gap: 13px;
+    }
+
+    .aeth-nav a {
+      font-size: 13px;
+    }
+
+    .aeth-brand {
+      font-size: 19px;
+    }
+  }
+}
