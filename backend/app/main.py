@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import mimetypes
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -13,6 +14,28 @@ from .config import get_settings
 from .database import init_db
 from .routers import auth, code_notes, photos, projects, reminders, settings as site_settings, uploads
 from .schemas import APIException
+
+
+# Slim images may lack /etc/mime.types. FileResponse uses strict lookups,
+# so also fill missing strict entries without overriding existing mappings.
+for _extension, _media_type in {
+    ".webp": "image/webp",
+    ".avif": "image/avif",
+    ".svg": "image/svg+xml",
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".gif": "image/gif",
+    ".woff2": "font/woff2",
+    ".woff": "font/woff",
+    ".js": "text/javascript",
+    ".mjs": "text/javascript",
+    ".css": "text/css",
+    ".json": "application/json",
+}.items():
+    mimetypes.add_type(_media_type, _extension, strict=False)
+    if _extension not in mimetypes.types_map:
+        mimetypes.add_type(_media_type, _extension, strict=True)
 
 
 @asynccontextmanager
