@@ -227,6 +227,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
   }
 
   .aeth-brand,
@@ -238,20 +239,23 @@
   }
 
   .aeth-brand {
-    gap: clamp(7px, 0.85vw, 16px);
+    gap: clamp(7px, 0.8vw, 14px);
     color: #18282f;
-    letter-spacing: -0.046em;
-    font: bold clamp(20px, calc(var(--col) * 0.058), 35px) / 1 Arial,
+    letter-spacing: -0.042em;
+    white-space: nowrap;
+    flex-shrink: 0;
+    font: bold clamp(16px, calc(var(--col) * 0.048), 28px) / 1 Arial,
       sans-serif;
   }
 
   .aeth-brand img {
-    width: clamp(25px, calc(var(--col) * 0.076), 46px);
+    width: clamp(24px, calc(var(--col) * 0.072), 42px);
     height: auto;
   }
 
   .aeth-nav {
-    gap: clamp(14px, calc(var(--col) * 0.065), 46px);
+    gap: clamp(12px, calc(var(--col) * 0.055), 40px);
+    white-space: nowrap;
   }
 
   .aeth-nav a {

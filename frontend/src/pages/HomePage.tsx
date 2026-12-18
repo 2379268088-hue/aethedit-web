@@ -165,7 +165,7 @@ function mountReel(
     ready: body.dataset.ready,
   };
 
-  document.title = 'AethEdit · 冬湖';
+  document.title = 'Aeth-kiritsugu · 冬湖';
   body.classList.add('home');
   body.dataset.page = 'index';
   body.dataset.motion = initialMotion;
@@ -1014,10 +1014,10 @@ export function HomePage() {
         <Link
           className="aeth-brand"
           to={`/#${currentTopic}`}
-          aria-label="AethEdit 首页"
+          aria-label="Aeth-kiritsugu 首页"
         >
           <img src="/assets/mark.svg" alt="" width={33} height={33} />
-          <span>AethEdit</span>
+          <span>Aeth-kiritsugu</span>
         </Link>
 
         <nav className="aeth-nav" aria-label="主导航">

@@ -249,7 +249,7 @@ export function MorePage() {
 
           <a
             href="/assets/winter-lake.webp"
-            download="AethEdit-Winter-Lake.webp"
+            download="Aeth-kiritsugu-Winter-Lake.webp"
           >
             <span>收藏冬湖壁纸</span>
             <small>1920 × 1080</small>

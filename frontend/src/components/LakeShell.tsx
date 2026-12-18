@@ -117,7 +117,7 @@ const styles = `
 
   .aeth-lake__wordmark {
     font-family: var(--serif, "Songti SC", "STSong", serif);
-    font-size: 23px;
+    font-size: clamp(18px, 2.2vw, 23px);
     font-weight: 400;
     line-height: 1;
     letter-spacing: -.025em;
@@ -566,7 +566,7 @@ export function LakeShell({
         <Link
           className="aeth-lake__brand"
           to={returnLocation}
-          aria-label="AethEdit，返回卷轴"
+          aria-label="Aeth-kiritsugu，返回卷轴"
         >
           <img
             src="/assets/mark.svg"
@@ -575,7 +575,7 @@ export function LakeShell({
             alt=""
             draggable={false}
           />
-          <span className="aeth-lake__wordmark">AethEdit</span>
+          <span className="aeth-lake__wordmark">Aeth-kiritsugu</span>
         </Link>
 
         <nav className="aeth-lake__nav" aria-label="站点导航">
