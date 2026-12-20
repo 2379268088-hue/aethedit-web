@@ -165,7 +165,7 @@ function mountReel(
     ready: body.dataset.ready,
   };
 
-  document.title = 'Aeth-kiritsugu · 冬湖';
+  document.title = 'Aeth-kiritsugu';
   body.classList.add('home');
   body.dataset.page = 'index';
   body.dataset.motion = initialMotion;
